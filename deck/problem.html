@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look: Problem</title>
+<style>
+  :root{
+    --bg:#121826; --line:#2c3446; --muted:#9aa3b2; --text:#eef1f6;
+    --track:#36404f; --coral:#e8786f; --coral-soft:#f2a39c; --orange:#ee9a4d; --yellow:#e2b93f; --green:#6dd3a0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#0b0f18;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+  .stage{height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+  .slide{display:none;width:min(1100px,100%);aspect-ratio:16/10;background:var(--bg);border:1px solid #1d2433;border-radius:20px;padding:48px 56px;flex-direction:column;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+  .slide.on{display:flex}
+  .slide.show{opacity:1;transform:none}
+  .label{font-size:15px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  h1{font-size:40px;font-weight:700;margin-top:18px;letter-spacing:-.01em}
+  .big{font-size:44px;font-weight:600;margin-top:22px}
+  .coral{color:var(--coral-soft)} .green{color:var(--green)}
+  .desc{font-size:22px;line-height:1.55;margin-top:8px;color:#dfe3ea}
+  hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+  .foot{font-size:20px;color:#cfd4dc}
+  .src{font-size:15px;color:var(--muted);margin-top:auto;padding-top:16px;line-height:1.5}
+  .row{display:flex;align-items:center;gap:40px;flex:1}
+  .row .txt{flex:1}
+  .donut{width:300px;height:300px;flex:none}
+  .donut text{font-weight:700;fill:#fff}
+  .sub{font-size:15px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
+  .bar{display:flex;height:40px;border-radius:8px;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;transition:width 1s ease}
+  .legend{margin-top:18px}
+  .legend div{display:flex;align-items:center;justify-content:space-between;font-size:20px;padding:9px 0}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:14px;vertical-align:-1px}
+  .legend b{font-weight:600}
+  .waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:10px;margin-top:22px}
+  .waffle span{aspect-ratio:1/1.25;border-radius:7px;background:var(--track);transition:background .25s}
+  .waffle span.f{background:var(--green)}
+  .two{display:flex;gap:40px}
+  .two div{flex:1} .two b{font-size:30px;font-weight:600;display:block;margin-bottom:6px} .two p{font-size:17px;color:#cfd4dc;line-height:1.45}
+  .statement{justify-content:center}
+  .statement .quote{font-size:50px;font-weight:700;line-height:1.22;letter-spacing:-.01em;margin-top:28px;max-width:960px}
+  .statement .quote .dim{color:#8f98a8}
+  .statement .quote em{font-style:normal;color:var(--green)}
+  .statement .bar2{width:64px;height:4px;background:var(--green);border-radius:2px;margin-top:40px}
+  .nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+  .nav i{width:8px;height:8px;border-radius:50%;background:#3a4357}
+  .nav i.on{background:#cfd4dc}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <section class="slide" data-anim="donut">
+    <div class="label">01 — Problem validation</div>
+    <h1>Not every denial is justified.</h1>
+    <div class="row">
+      <div class="txt">
+        <div class="big coral">18%</div>
+        <p class="desc">Of denied payment requests met existing coverage and billing requirements.</p>
+      </div>
+      <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="18% donut chart">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="var(--track)" stroke-width="16"/>
+        <circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--coral)" stroke-width="16"
+          stroke-dasharray="0 314.16" transform="rotate(-90 60 60)" style="transition:stroke-dasharray 1s ease"/>
+        <text x="60" y="61" text-anchor="middle" dominant-baseline="middle" style="font-size:24px">18%</text>
+      </svg>
+    </div>
+    <hr>
+    <p class="foot">Human processing errors and system errors can lead to payment denials.</p>
+    <p class="src">Source: HHS Office of Inspector General, 2022 — Medicare Advantage, 15 organizations, 2019 sample.</p>
+  </section>
+
+  <section class="slide" data-anim="bar">
+    <div class="label">02 — Scale &amp; root cause</div>
+    <h1>Administrative barriers exist at scale.</h1>
+    <div class="big coral">7.6 Million</div>
+    <p class="desc">Commercial health insurance claims denied for administrative reasons in Massachusetts in 2024 alone.</p>
+    <hr>
+    <div class="sub">Breakdown of all claims</div>
+    <div class="bar">
+      <span data-w="79.6" style="background:#4a5568"></span>
+      <span data-w="11.7" style="background:var(--coral)"></span>
+      <span data-w="4.9" style="background:var(--orange)"></span>
+      <span data-w="3.8" style="background:var(--yellow)"></span>
+    </div>
+    <div class="legend">
+      <div><span><i style="background:#4a5568"></i>Not denied</span><b>79.6%</b></div>
+      <div><span><i style="background:var(--coral)"></i>Other administrative reasons</span><b>11.7%</b></div>
+      <div><span><i style="background:var(--orange)"></i>Incomplete, incorrect or duplicate claims</span><b>4.9%</b></div>
+      <div><span><i style="background:var(--yellow)"></i>Other denial reasons</span><b>3.8%</b></div>
+    </div>
+    <p class="src">Source: Massachusetts Health Policy Commission, 2026 — 45.9 million commercial claims in 2024.</p>
+  </section>
+
+  <section class="slide" data-anim="waffle">
+    <div class="label">03 — Opportunity</div>
+    <h1>Taking action can change the outcome.</h1>
+    <div class="big green">73.7%</div>
+    <p class="desc">Of patients who contacted billing offices about billing errors reported getting them corrected.</p>
+    <div class="waffle" role="img" aria-label="74 of 100 squares filled"></div>
+    <hr>
+    <div class="two">
+      <div><b>38.5%</b><p>Did not contact billing offices despite receiving problematic bills.</p></div>
+      <div><b>73.7%</b><p>Reported correction after contacting billing offices about errors.</p></div>
+    </div>
+    <p class="src">Source: JAMA Health Forum, 2024 — 1,135 U.S. adults; billing-error contact subgroup: n=37.</p>
+  </section>
+
+  <section class="slide statement">
+    <div class="label">04 — Problem statement</div>
+    <p class="quote"><span class="dim">We can't overturn every denial,</span> but we can help patients <em>identify and resolve errors</em> that should never have cost them money in the first place.</p>
+    <div class="bar2"></div>
+  </section>
+
+</div>
+<div class="nav"></div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')]; let cur=0;
+  const nav=document.querySelector('.nav'); slides.forEach(()=>nav.appendChild(document.createElement('i')));
+  const w=document.querySelector('.waffle'); for(let i=0;i<100;i++) w.appendChild(document.createElement('span'));
+  function anim(s){
+    const a=s.dataset.anim;
+    if(a==='donut'){const c=document.getElementById('arc');c.style.strokeDasharray='0 314.16';setTimeout(()=>c.style.strokeDasharray=(314.16*.18)+' 314.16',80);}
+    if(a==='bar'){s.querySelectorAll('.bar span').forEach(b=>{b.style.width=0;setTimeout(()=>b.style.width=b.dataset.w+'%',80);});}
+    if(a==='waffle'){const sq=[...w.children];sq.forEach(x=>x.classList.remove('f'));sq.slice(0,74).forEach((x,i)=>setTimeout(()=>x.classList.add('f'),120+i*12));}
+  }
+  function go(n){
+    cur=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.classList.remove('show');});
+    [...nav.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+    requestAnimationFrame(()=>{slides[cur].classList.add('show');anim(slides[cur]);});
+    history.replaceState(null,'','#'+(cur+1));
+  }
+  addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(cur+1);if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);});
+  document.querySelector('.stage').addEventListener('click',e=>go(e.clientX>innerWidth/2?cur+1:cur-1));
+  let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(cur+(d<0?1:-1));x0=null;});
+  go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

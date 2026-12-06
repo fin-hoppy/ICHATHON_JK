@@ -1,0 +1,16 @@
+*** FICTIONAL SAMPLE: made-up data for demo only ***
+BAYVIEW GENERAL HOSPITAL — PATIENT STATEMENT
+Patient: Maya Torres          Account #: 88-204517
+Statement date: 11/18/2026    Date of service: 10/02/2026
+Insurance: BlueRiver PPO (in-network facility)
+
+Line  Date      Code    Description                        Charges
+1     10/02/26  99284   ER visit, moderate severity        $1,450.00
+2     10/02/26  74177   CT abdomen/pelvis w/ contrast      $1,240.00
+3     10/02/26  74177   CT abdomen/pelvis w/ contrast      $1,240.00
+4     10/02/26  80053   Comprehensive metabolic panel        $185.00
+5     10/02/26  J2405   Ondansetron injection                 $68.00
+                                         Total charges:    $4,183.00
+                                    Insurance payments:   -$1,343.00
+                                          Amount due:      $2,840.00
+Please pay by 12/18/2026.

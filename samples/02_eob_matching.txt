@@ -1,0 +1,11 @@
+*** FICTIONAL SAMPLE: made-up data for demo only ***
+BLUERIVER PPO — EXPLANATION OF BENEFITS (THIS IS NOT A BILL)
+Member: Maya Torres   Claim #: BR-2026-551902   Provider: Bayview General Hospital
+Date of service: 10/02/2026
+
+Code    Billed     Allowed    Plan paid   You owe   Note
+99284   $1,450.00  $  820.00  $  410.00   $410.00   Applied to deductible
+74177   $1,240.00  $  690.00  $  345.00   $345.00   Applied to deductible
+80053   $  185.00  $   42.00  $   21.00   $ 21.00
+J2405   $   68.00  $   12.00  $    6.00   $  6.00
+Total you owe: $782.00

@@ -1,0 +1,11 @@
+*** FICTIONAL SAMPLE: made-up data for demo only ***
+BLUERIVER PPO — NOTICE OF CLAIM DENIAL
+Member: Maya Torres   Claim #: BR-2026-552310   Date of service: 10/02/2026
+Provider: Golden Gate Radiology Associates (out-of-network)
+Service: 74177 — Interpretation of CT abdomen/pelvis
+Amount billed: $640.00   Plan paid: $0.00   You may owe: $640.00
+
+Reason: Provider is not in your network. Out-of-network services are not
+covered under your plan except in an emergency.
+
+You have the right to appeal within 180 days of this notice.

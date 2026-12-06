@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look</title>
+<style>
+  :root{
+    --bg:#121826; --line:#2c3446; --muted:#9aa3b2; --text:#eef1f6;
+    --track:#36404f; --coral:#e8786f; --coral-soft:#f2a39c; --orange:#ee9a4d; --yellow:#e2b93f; --green:#6dd3a0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#0b0f18;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+  .stage{height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+  .slide{display:none;width:min(1180px,100%);aspect-ratio:16/10;background:var(--bg);border:1px solid #1d2433;border-radius:20px;padding:48px 56px;flex-direction:column;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+  .slide.on{display:flex}
+  .slide.show{opacity:1;transform:none}
+  .label{font-size:15px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  h1{font-size:40px;font-weight:700;margin-top:18px;letter-spacing:-.01em}
+  .big{font-size:44px;font-weight:600;margin-top:22px}
+  .coral{color:var(--coral-soft)} .green{color:var(--green)}
+  .desc{font-size:22px;line-height:1.55;margin-top:8px;color:#dfe3ea}
+  hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+  .foot{font-size:20px;color:#cfd4dc}
+  .src{font-size:15px;color:var(--muted);margin-top:auto;padding-top:16px;line-height:1.5}
+  .row{display:flex;align-items:center;gap:40px;flex:1}
+  .row .txt{flex:1}
+  .donut{width:300px;height:300px;flex:none}
+  .donut text{font-weight:700;fill:#fff}
+  .sub{font-size:15px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
+  .bar{display:flex;height:40px;border-radius:8px;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;transition:width 1s ease}
+  .legend{margin-top:18px}
+  .legend div{display:flex;align-items:center;justify-content:space-between;font-size:20px;padding:9px 0}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:14px;vertical-align:-1px}
+  .legend b{font-weight:600}
+  .waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:10px;margin-top:22px}
+  .waffle span{aspect-ratio:1/1.25;border-radius:7px;background:var(--track);transition:background .25s}
+  .waffle span.f{background:var(--green)}
+  .two{display:flex;gap:40px}
+  .two div{flex:1} .two b{font-size:30px;font-weight:600;display:block;margin-bottom:6px} .two p{font-size:17px;color:#cfd4dc;line-height:1.45}
+  .statement{justify-content:center}
+  .statement .quote{font-size:50px;font-weight:700;line-height:1.22;letter-spacing:-.01em;margin-top:28px;max-width:960px}
+  .statement .quote .dim{color:#8f98a8}
+  .statement .quote em{font-style:normal;color:var(--green)}
+  .statement .bar2{width:64px;height:4px;background:var(--green);border-radius:2px;margin-top:40px}
+  .nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+  .nav i{width:8px;height:8px;border-radius:50%;background:#3a4357}
+  .nav i.on{background:#cfd4dc}
+
+  :root{--panel:#232c3d;--blue:#7aa7ff;--teal:#4fb39b;--red-bg:#77252a}
+  h1{font-size:36px;line-height:1.2}
+  /* scenario 01 */
+  .story{display:flex;gap:40px;margin-top:22px;flex:1;align-items:center}
+  .bills{position:relative;width:380px;height:300px;flex:none}
+  .bill{position:absolute;width:250px;height:170px;background:#f4efe6;color:#1d2433;border-radius:10px;padding:16px 18px;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .6s ease,opacity .6s}
+  .bill small{display:block;font-size:11px;letter-spacing:.08em;color:#7a6f60;text-transform:uppercase}
+  .bill b{display:block;font-size:30px;margin-top:10px;color:#b4332b}
+  .bill .stamp{position:absolute;right:14px;bottom:14px;border:2px solid #b4332b;color:#b4332b;font-weight:700;font-size:12px;padding:3px 8px;border-radius:4px;transform:rotate(-8deg)}
+  .bill .ln{height:6px;background:#e1d9cb;border-radius:3px;margin-top:10px;width:80%}
+  .who{font-size:22px;font-weight:600}
+  .story p{font-size:20px;color:#dfe3ea;margin-top:10px}
+  .story .num{font-size:40px;font-weight:600;margin-top:18px}
+  .story .cap{font-size:17px;color:#cfd4dc;margin-top:4px}
+  .stats{display:flex}
+  .stats div{flex:1} .stats b{font-size:30px;font-weight:600;display:block} .stats span{font-size:17px;color:#cfd4dc;display:block;margin-top:8px}
+
+  /* scenario 02 */
+  .tri{position:relative;flex:1;margin-top:14px}
+  .tri svg{position:absolute;inset:0;width:100%;height:100%}
+  .box{position:absolute;width:36%;padding:20px;border-radius:16px;background:var(--panel);text-align:center}
+  .box b{display:block;font-size:30px} .box span{display:block;font-size:20px;color:#cfd4dc;margin-top:6px}
+  .box.p{background:var(--red-bg);border:2px solid var(--coral);left:32%;top:52%} .box.p span{color:#f6cfcb}
+  .tri .h{left:2%;top:4%} .tri .i{right:2%;top:4%}
+  .tag{position:absolute;font-size:20px;color:#cfd4dc}
+  .tagline{font-size:26px;color:var(--coral-soft);text-align:center;margin-top:6px}
+  .footg{font-size:20px;color:var(--green)}
+
+  /* journey 03 */
+  .jr{display:grid;grid-template-columns:120px repeat(6,1fr);column-gap:10px;row-gap:8px;margin-top:18px;font-size:14px;line-height:1.35}
+  .jr .rh{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;align-self:center}
+  .stg{background:var(--panel);border-radius:10px;padding:10px 10px 9px}
+  .stg b{display:block;font-size:16px} .stg i{font-style:normal;font-size:11px;letter-spacing:.05em;color:var(--muted)}
+  .stg.inv{background:transparent;border:1px dashed #3a4357}
+  .cell{color:#dfe3ea}
+  .cell.pain{color:var(--coral-soft)}
+  .emo{grid-column:2 / span 6;height:96px;position:relative}
+  .emo svg{width:100%;height:100%;overflow:visible}
+  .emo path{fill:none;stroke:var(--coral);stroke-width:3;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.6s ease}
+  .emo circle{fill:var(--bg);stroke:var(--coral);stroke-width:2.5}
+  .emo circle.g{stroke:var(--green)}
+  .emo text{font-size:12px;fill:#cfd4dc}
+  .opp{grid-column:2 / span 6;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .opp div{border-radius:10px;padding:9px 10px;background:rgba(109,211,160,.10);border:1px solid rgba(109,211,160,.35);color:#d9f5e7;font-size:13px}
+  .opp div.no{background:transparent;border:1px dashed #2f3849;color:#6d7586}
+  .opp b{color:var(--green);font-weight:600}
+
+  /* root cause 04 */
+  .rca{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+  .rc{background:var(--panel);border-radius:14px;padding:22px 24px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+  .rc.in{opacity:1;transform:none}
+  .rc svg{width:30px;height:30px;fill:none;stroke:#aeb7c6;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .rc b{display:block;font-size:24px;font-weight:600;margin-top:16px}
+  .rc span{display:block;font-size:19px;color:#b9c1ce;margin-top:10px}
+  .down{text-align:center;color:#97a1b3;font-size:26px;margin:16px 0 12px}
+  .outcome{background:#432629;border-radius:14px;padding:22px;text-align:center;opacity:0;transition:opacity .6s}
+  .outcome.in{opacity:1}
+  .outcome b{display:block;font-size:28px;color:var(--coral-soft);font-weight:600}
+  .outcome span{display:block;font-size:20px;color:#d7cfd0;margin-top:10px}
+  
+  .vps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center;flex:1;align-content:center}
+  .v{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+  .v.in{opacity:1;transform:none}
+  .v svg{width:52px;height:52px;fill:none;stroke:var(--green);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .v b{display:block;font-size:30px;font-weight:600;margin-top:18px}
+  .v span{display:block;font-size:20px;color:#b9c1ce;margin-top:12px;line-height:1.45;max-width:320px;margin-left:auto;margin-right:auto}
+  .vpend{text-align:center;font-size:30px;font-weight:600;color:var(--green)}
+  .sc{padding:34px 52px 28px}
+  .sc h1{font-size:32px;margin-top:10px}
+  .scd{margin-top:16px}
+  .sctop{display:flex;justify-content:space-between;padding:0 8%}
+  .nb{width:40%;background:var(--panel);border:1.5px solid #3a4459;border-radius:14px;padding:10px;text-align:center}
+  .nb b{display:block;font-size:24px} .nb span{display:block;font-size:16px;color:#aeb7c6;margin-top:2px}
+  .conn{display:block;width:100%;height:26px}
+  .adv{margin:0 10%;background:#1d3b33;border:2px solid var(--green);border-radius:16px;padding:12px 16px 10px;text-align:center}
+  .adv>b{font-size:26px;color:var(--green)}
+  .chips5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 8px}
+  .chips5 span{background:#2c5446;border-radius:9px;padding:9px 4px;font-weight:700;font-size:16px;opacity:.25;transition:opacity .4s}
+  .chips5 span.in{opacity:1}
+  .adv i{font-style:normal;color:var(--green);font-size:16px}
+  .pt{margin:0 auto;width:34%}
+  .scs{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+  .scs .v svg{width:30px;height:30px}
+  .scs .v b{font-size:21px;margin-top:6px}
+  .scs .v span{font-size:16px;margin-top:4px}
+  .docs{display:flex;align-items:center;justify-content:center;gap:18px;background:var(--panel);border-radius:14px;padding:18px;margin-top:22px}
+  .docs svg{width:34px;height:34px;fill:none;stroke:#cfd4dc;stroke-width:1.7}
+  .docs b{display:block;font-size:22px} .docs span{display:block;font-size:17px;color:#aeb7c6;margin-top:4px}
+  .hws{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .hw{position:relative;border-top:2px solid #2c3446;padding-top:16px;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+  .hw.in{opacity:1;transform:none}
+  .hw:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:32px;color:#6d7586;font-size:20px}
+  .hw .n{width:54px;height:54px;border-radius:10px;background:#1f3d33;color:var(--green);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600}
+  .hw b{display:block;font-size:27px;margin-top:18px}
+  .hw p{font-size:19px;color:#dfe3ea;line-height:1.5;margin-top:12px}
+  .hw span{display:block;font-size:16px;color:var(--green);opacity:.85;margin-top:10px;line-height:1.4}
+  .hwend{text-align:center;font-size:20px;color:#aeb7c6}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  
+<section class="slide statement">
+    <div class="label">01 — Problem statement</div>
+    <p class="quote"><span class="dim">We can't overturn every denial,</span> but we can help patients <em>identify and resolve errors</em> that should never have cost them money in the first place.</p>
+    <div class="bar2"></div>
+  </section>
+  <section class="slide" data-anim="donut">
+    <div class="label">02 — Problem validation</div>
+    <h1>Not every denial is justified.</h1>
+    <div class="row">
+      <div class="txt">
+        <div class="big coral">18%</div>
+        <p class="desc">Of denied payment requests met existing coverage and billing requirements.</p>
+      </div>
+      <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="18% donut chart">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="var(--track)" stroke-width="16"/>
+        <circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--coral)" stroke-width="16"
+          stroke-dasharray="0 314.16" transform="rotate(-90 60 60)" style="transition:stroke-dasharray 1s ease"/>
+        <text x="60" y="61" text-anchor="middle" dominant-baseline="middle" style="font-size:24px">18%</text>
+      </svg>
+    </div>
+    <hr>
+    <p class="foot">Human processing errors and system errors can lead to payment denials.</p>
+    <p class="src">Source: HHS Office of Inspector General, 2022 — Medicare Advantage, 15 organizations, 2019 sample.</p>
+  </section>
+  <section class="slide" data-anim="bar">
+    <div class="label">03 — Scale</div>
+    <h1>Administrative barriers exist at scale.</h1>
+    <div class="big coral">7.6 Million</div>
+    <p class="desc">Commercial health insurance claims denied for administrative reasons in Massachusetts in 2024 alone.</p>
+    <hr>
+    <div class="sub">Breakdown of all claims</div>
+    <div class="bar">
+      <span data-w="79.6" style="background:#4a5568"></span>
+      <span data-w="11.7" style="background:var(--coral)"></span>
+      <span data-w="4.9" style="background:var(--orange)"></span>
+      <span data-w="3.8" style="background:var(--yellow)"></span>
+    </div>
+    <div class="legend">
+      <div><span><i style="background:#4a5568"></i>Not denied</span><b>79.6%</b></div>
+      <div><span><i style="background:var(--coral)"></i>Other administrative reasons</span><b>11.7%</b></div>
+      <div><span><i style="background:var(--orange)"></i>Incomplete, incorrect or duplicate claims</span><b>4.9%</b></div>
+      <div><span><i style="background:var(--yellow)"></i>Other denial reasons</span><b>3.8%</b></div>
+    </div>
+    <p class="src">Source: Massachusetts Health Policy Commission, 2026 — 45.9 million commercial claims in 2024.</p>
+  </section>
+  <section class="slide" data-anim="waffle">
+    <div class="label">04 — Opportunity</div>
+    <h1>Taking action can change the outcome.</h1>
+    <div class="big green">73.7%</div>
+    <p class="desc">Of patients who contacted billing offices about billing errors reported getting them corrected.</p>
+    <div class="waffle" role="img" aria-label="74 of 100 squares filled"></div>
+    <hr>
+    <div class="two">
+      <div><b>38.5%</b><p>Did not contact billing offices despite receiving problematic bills.</p></div>
+      <div><b>73.7%</b><p>Reported correction after contacting billing offices about errors.</p></div>
+    </div>
+    <p class="src">Source: JAMA Health Forum, 2024 — 1,135 U.S. adults; billing-error contact subgroup: n=37.</p>
+  </section>
+  <section class="slide" data-anim="bills">
+    <div class="label">05 — Real patient story</div>
+    <h1>She had insurance. She had approval. She still received a $139,000 bill.</h1>
+    <div class="story">
+      <div class="bills">
+        <div class="bill" style="left:0;top:40px;transform:rotate(-10deg)"><small>Statement · Dec</small><b>$139,362.74</b><div class="ln"></div><div class="ln" style="width:60%"></div></div>
+        <div class="bill" style="left:40px;top:25px;transform:rotate(-4deg)"><small>Statement · Jan</small><b>$139,362.74</b><div class="ln"></div><div class="ln" style="width:60%"></div><span class="stamp">PAST DUE</span></div>
+        <div class="bill" style="left:80px;top:15px;transform:rotate(3deg)"><small>Statement · Feb</small><b>$139,362.74</b><div class="ln"></div><div class="ln" style="width:60%"></div><span class="stamp">PAST DUE</span></div>
+        <div class="bill" style="left:120px;top:5px;transform:rotate(9deg)"><small>Statement · Mar</small><b>$139,362.74</b><div class="ln"></div><div class="ln" style="width:60%"></div><span class="stamp">$11,000/MO PLAN</span></div>
+      </div>
+      <div>
+        <div class="who">Caitlyn Mai, 27</div>
+        <p>Preapproved cochlear implant surgery.</p>
+        <div class="num coral">$139,362</div><div class="cap">Unexpected medical bill</div>
+        <div class="num green">$0</div><div class="cap">Final additional patient balance</div>
+      </div>
+    </div>
+    <hr>
+    <div class="stats">
+      <div><b>90+ days</b><span>To resolve</span></div>
+      <div><b>12+ hours</b><span>On the phone</span></div>
+      <div><b>4 bills</b><span>Repeated demands</span></div>
+    </div>
+    <p class="src">Source: KFF Health News &amp; NPR, July 17, 2024.</p>
+  </section>
+  <section class="slide">
+    <div class="label">06 — Problem structure</div>
+    <h1>The patient became the billing coordinator.</h1>
+    <div class="tri">
+      <svg viewBox="0 0 1000 380" preserveAspectRatio="none" aria-hidden="true">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#97a1b3" stroke-width="2"/></marker></defs>
+        <line x1="390" y1="62" x2="610" y2="62" stroke="var(--coral)" stroke-width="4" stroke-dasharray="14 10"/>
+        <line x1="420" y1="205" x2="230" y2="110" stroke="#97a1b3" stroke-width="3" marker-end="url(#ah)"/>
+        <line x1="580" y1="205" x2="770" y2="110" stroke="#97a1b3" stroke-width="3" marker-end="url(#ah)"/>
+      </svg>
+      <div style="position:absolute;left:50%;top:6%;transform:translateX(-50%);color:var(--coral);font-size:28px;font-weight:700">×</div>
+      <div class="box h"><b>Hospital</b><span>Incomplete claim</span></div>
+      <div class="box i"><b>Insurance</b><span>Missing information</span></div>
+      <div class="tag" style="left:12%;top:40%">Repeated calls</div>
+      <div class="tag" style="right:12%;top:40%">Send documents</div>
+      <div class="box p"><b>Patient</b><span>Administrative burden</span></div>
+    </div>
+    <p class="tagline">A coordination problem, not just a denial.</p>
+    <hr>
+    <p class="footg">Patients need resolution, not more paperwork.</p>
+  </section>
+  <section class="slide" data-anim="emo">
+    <div class="label">07 — Customer journey</div>
+    <h1>From approval to $0 took 90+ days, and every step landed on the patient.</h1>
+    <div class="jr">
+      <div class="rh">Stage</div>
+      <div class="stg"><i>① CARE</i><b>Approved</b></div>
+      <div class="stg inv"><i>② ③ CLAIM</i><b>Hidden denial</b></div>
+      <div class="stg"><i>④ BILL</i><b>Shock</b></div>
+      <div class="stg"><i>CALLS</i><b>Ping-pong</b></div>
+      <div class="stg"><i>WAIT</i><b>Coordinate</b></div>
+      <div class="stg"><i>⑤ EOB</i><b>Resolved</b></div>
+
+      <div class="rh">What happens</div>
+      <div class="cell">Prior auth letter, in-network, deductible met. Surgery in Dec.</div>
+      <div class="cell">Hospital sends a claim without itemization or codes. Insurer can't pay.</div>
+      <div class="cell">$139,362 bill arrives. No reason given.</div>
+      <div class="cell">Hospital: "denied, don't know why." Insurer: "not itemized, no codes."</div>
+      <div class="cell">Patient relays fax numbers. Bills keep coming, Jan to Mar.</div>
+      <div class="cell">Patient forwards the bill herself. Insurer pays. Owes $0.</div>
+
+      <div class="rh">Feeling</div>
+      <div class="emo">
+        <svg viewBox="0 0 600 96" preserveAspectRatio="none">
+          <path d="M50,14 C80,14 110,18 150,20 C190,22 220,84 250,86 C290,88 320,74 350,72 C390,70 420,92 450,92 C490,92 520,30 550,24"/>
+          <circle cx="50" cy="14" r="6" class="g"/><circle cx="150" cy="20" r="6"/><circle cx="250" cy="86" r="6"/>
+          <circle cx="350" cy="72" r="6"/><circle cx="450" cy="92" r="6"/><circle cx="550" cy="24" r="6" class="g"/>
+        </svg>
+      </div>
+
+      <div class="rh">Pain point</div>
+      <div class="cell pain">"I did everything right."</div>
+      <div class="cell pain">Invisible to the patient until the bill.</div>
+      <div class="cell pain">Preapproved, yet billed in full. Pay or not?</div>
+      <div class="cell pain">Each side blames the other.</div>
+      <div class="cell pain">12+ hours on the phone. $11,000/mo plan offered.</div>
+      <div class="cell pain">90+ days. Nobody explains what went wrong.</div>
+
+      <div class="rh">Second Look</div>
+      <div class="opp">
+        <div class="no">—</div>
+        <div class="no">—</div>
+        <div><b>Spot it:</b> compare bill vs EOB. "Preapproved. Don't pay yet."</div>
+        <div><b>Script it:</b> who to call, what to ask: itemized bill with codes.</div>
+        <div><b>Track it:</b> follow-ups, deadlines, ready-to-send letters.</div>
+        <div><b>Close it:</b> confirm $0 on the EOB, log what you saved.</div>
+      </div>
+    </div>
+    <hr style="margin:18px 0 0">
+    <p class="footg" style="margin-top:14px">Not a one-shot AI analysis. It's <b>case management</b> that runs for weeks to months.</p>
+    <p class="src">Based on Caitlyn Mai's case. Source: KFF Health News &amp; NPR, July 17, 2024. ①–⑤ follow the patient–hospital–insurer claim flow.</p>
+  </section>
+  <section class="slide" data-anim="rca">
+    <div class="label">08 — Root cause analysis</div>
+    <h1>Fragmented systems create fragmented responsibility.</h1>
+    <div class="rca">
+      <div class="rc"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><b>Fragmented Information</b><span>Data scattered across institutions</span></div>
+      <div class="rc"><svg viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-5.8-1A3 3 0 0 0 4 9a3 3 0 0 0 .5 5.5A3 3 0 0 0 8 19a3 3 0 0 0 4 1V5z"/><path d="M12 5a3 3 0 0 1 5.8-1A3 3 0 0 1 20 9a3 3 0 0 1-.5 5.5A3 3 0 0 1 16 19a3 3 0 0 1-4 1"/><path d="M9 9h1M14 9h1M9 14h1M14 14h1"/></svg><b>Information Asymmetry</b><span>Patients lack specialized knowledge</span></div>
+      <div class="rc"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4.5a1.5 1.5 0 0 0 1.5 1.5H14"/></svg><b>Disconnected Processes</b><span>Separate administrative workflows</span></div>
+      <div class="rc"><svg viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M3 21v-1a6 6 0 0 1 9.5-4.9"/><path d="M17 17l4 4M21 17l-4 4"/></svg><b>Lack of Case Ownership</b><span>Insufficient end-to-end coordination</span></div>
+    </div>
+    <div class="down">↓</div>
+    <div class="outcome"><b>The patient becomes the coordinator.</b><span>Time. Stress. Potentially avoidable financial loss.</span></div>
+  </section>
+
+  <section class="slide vp" data-anim="vp">
+    <div class="label">09 — Our value proposition</div>
+    <h1>Let patients focus on healing, not billing.</h1>
+    <p class="desc" style="margin-top:18px">An AI advocate that helps patients navigate medical billing issues from discovery to resolution.</p>
+    <hr>
+    <div class="vps">
+      <div class="v"><svg viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M3 7h16a2 2 0 0 1 2 2v2h-4a2 2 0 0 0 0 4h4"/><circle cx="17" cy="13" r=".6"/></svg><b>Save Money</b><span>Reduce potentially avoidable medical costs.</span></div>
+      <div class="v"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Save Time</b><span>Reduce complex administrative work.</span></div>
+      <div class="v"><svg viewBox="0 0 24 24"><path d="M19.4 13.6 12 21l-7.4-7.4A5 5 0 0 1 12 6.5a5 5 0 0 1 7.4 7.1z"/><path d="M12 6.5 9 9.5a1.8 1.8 0 0 0 2.5 2.5l1.5-1.5 3 3M14.5 15.5l-1.5 1.5"/></svg><b>Reduce Stress</b><span>Navigate the process with confidence.</span></div>
+    </div>
+    <hr>
+    <p class="vpend">From confusion to resolution.</p>
+  </section>
+  <section class="slide sc" data-anim="sc">
+    <div class="label">10 — Solution concept</div>
+    <h1>Your Personal AI Patient Advocate</h1>
+    <p class="desc" style="margin-top:8px;font-size:19px">An AI agent that manages medical billing issues from discovery to verified resolution.</p>
+    <div class="scd">
+      <div class="sctop"><div class="nb"><b>Hospital</b><span>Bills &amp; Medical Records</span></div><div class="nb"><b>Insurance</b><span>Claims &amp; Coverage</span></div></div>
+      <svg class="conn" viewBox="0 0 1000 34" preserveAspectRatio="none"><path d="M280 0 V17 H420 V34 M720 0 V17 H580 V34" fill="none" stroke="var(--green)" stroke-width="3"/></svg>
+      <div class="adv"><b>AI Patient Advocate</b>
+        <div class="chips5"><span>Understand</span><span>Investigate</span><span>Plan</span><span>Act</span><span>Verify</span></div>
+        <i>End-to-End Case Management</i></div>
+      <svg class="conn" viewBox="0 0 1000 20" preserveAspectRatio="none" style="height:22px"><path d="M500 0 V20" fill="none" stroke="var(--green)" stroke-width="3"/></svg>
+      <div class="nb pt"><b>Patient</b><span>Review &amp; Approve</span></div>
+    </div>
+    <hr style="margin:14px 0">
+    <div class="scs">
+      <div class="v"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 10h8M8 14h5"/></svg><b>Discover</b><span>Identify potential errors</span></div>
+      <div class="v"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4.5a1.5 1.5 0 0 0 1.5 1.5H14"/></svg><b>Resolve</b><span>Coordinate resolution tasks</span></div>
+      <div class="v"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><b>Verify</b><span>Confirm the final balance</span></div>
+    </div>
+    <hr style="margin:14px 0 10px">
+    <p class="vpend" style="font-size:24px">The AI manages the process. The patient focuses on healing.</p>
+  </section>
+  <section class="slide" data-anim="hw">
+    <div class="label">11 — How it works</div>
+    <h1>From documents to verified resolution.</h1>
+    <div class="docs"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></svg><div><b>Medical Documents</b><span>Medical Bill · EOB · Denial Letter · Prior Authorization</span></div></div>
+    <div class="down" style="margin:12px 0 10px">↓</div>
+    <div class="hws"><div class="hw"><div class="n">01</div><b>Understand</b><p>Extract and understand medical billing documents.</p><span>Document Extraction</span></div><div class="hw"><div class="n">02</div><b>Investigate</b><p>Find discrepancies and identify supporting evidence.</p><span>Bill Analysis · Evidence Mapping</span></div><div class="hw"><div class="n">03</div><b>Plan</b><p>Determine the appropriate resolution path.</p><span>Resolution Routing · Evidence Gap Detection</span></div><div class="hw"><div class="n">04</div><b>Act</b><p>Prepare actionable requests and coordinate next steps.</p><span>Resolution Pack · Action Support</span></div><div class="hw"><div class="n">05</div><b>Verify</b><p>Track progress and verify the final outcome.</p><span>Case Management · Outcome Verification</span></div></div>
+    <hr style="margin:auto 0 14px">
+    <p class="hwend">Continuous Case Management · Human-in-the-loop</p>
+  </section>
+</div>
+<div class="nav"></div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')]; let cur=0;
+  const nav=document.querySelector('.nav'); slides.forEach(()=>nav.appendChild(document.createElement('i')));
+  const w=document.querySelector('.waffle'); for(let i=0;i<100;i++) w.appendChild(document.createElement('span'));
+  function anim(s){
+    const a=s.dataset.anim;
+    if(a==='donut'){const c=document.getElementById('arc');c.style.strokeDasharray='0 314.16';setTimeout(()=>c.style.strokeDasharray=(314.16*.18)+' 314.16',80);}
+    if(a==='bar'){s.querySelectorAll('.bar span').forEach(b=>{b.style.width=0;setTimeout(()=>b.style.width=b.dataset.w+'%',80);});}
+    if(a==='waffle'){const sq=[...w.children];sq.forEach(x=>x.classList.remove('f'));sq.slice(0,74).forEach((x,i)=>setTimeout(()=>x.classList.add('f'),120+i*12));}
+    if(s.dataset.anim==='bills'){s.querySelectorAll('.bill').forEach((b,i)=>{b.style.opacity=0;setTimeout(()=>b.style.opacity=1,150+i*250);});}
+    if(s.dataset.anim==='rca'){const c=[...s.querySelectorAll('.rc')],o=s.querySelector('.outcome');c.forEach(x=>x.classList.remove('in'));o.classList.remove('in');c.forEach((x,i)=>setTimeout(()=>x.classList.add('in'),120+i*180));setTimeout(()=>o.classList.add('in'),120+c.length*180+250);}
+    if(s.dataset.anim==='emo'){const p=s.querySelector('.emo path');p.style.transition='none';p.style.strokeDashoffset=1200;requestAnimationFrame(()=>{p.style.transition='stroke-dashoffset 1.6s ease';p.style.strokeDashoffset=0;});}
+    if(s.dataset.anim==='vp'){const v=[...s.querySelectorAll('.v')];v.forEach(x=>x.classList.remove('in'));v.forEach((x,i)=>setTimeout(()=>x.classList.add('in'),150+i*200));}
+    if(s.dataset.anim==='sc'){const c=[...s.querySelectorAll('.chips5 span')],v=[...s.querySelectorAll('.scs .v')];c.forEach(x=>x.classList.remove('in'));v.forEach(x=>x.classList.remove('in'));c.forEach((x,i)=>setTimeout(()=>x.classList.add('in'),200+i*220));v.forEach((x,i)=>setTimeout(()=>x.classList.add('in'),1400+i*200));}
+    if(s.dataset.anim==='hw'){const h=[...s.querySelectorAll('.hw')];h.forEach(x=>x.classList.remove('in'));h.forEach((x,i)=>setTimeout(()=>x.classList.add('in'),200+i*220));}
+  }
+  function go(n){
+    cur=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.classList.remove('show');});
+    [...nav.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+    requestAnimationFrame(()=>{slides[cur].classList.add('show');anim(slides[cur]);});
+    history.replaceState(null,'','#'+(cur+1));
+  }
+  addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(cur+1);if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);});
+  document.querySelector('.stage').addEventListener('click',e=>go(e.clientX>innerWidth/2?cur+1:cur-1));
+  let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(cur+(d<0?1:-1));x0=null;});
+  go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
